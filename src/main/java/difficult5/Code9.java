@@ -111,11 +111,6 @@ public class Code9 {
             }
             //循环3
             for (Node thirdNode : secondNode.nextSet) {
-                //如果是一个
-                if (thirdNode == firstNode) {
-                    //本轮过
-                    continue;
-                }
                 //如果不是预期顺序
                 if (thirdNode.num < secondNode.num) {
                     //本轮过
