@@ -87,7 +87,26 @@ public class Code13 {
     }
 
     public static void main(String[] args) {
-        System.out.println(new Code13().secondsToRemoveOccurrences("0110101"));
+        System.out.println(new Code13().star("0110101"));
+    }
+
+    public int star(String s) {
+        //结果
+        int result = 0;
+        int pre0 = 0;
+        //循环
+        for (int i = 0; i < s.length(); i++) {
+            //如果当前=0
+            if (s.charAt(i) == '0') {
+                //+1
+                pre0++;
+            } else if (pre0 > 0) {
+                //前面有 0 的时候才会移动
+                result = Math.max(result + 1, pre0);
+            }
+        }
+        //返回结果
+        return result;
     }
 
 }
