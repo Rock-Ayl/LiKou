@@ -93,6 +93,7 @@ public class Code13 {
     public int star(String s) {
         //结果
         int result = 0;
+        //前置0计数器
         int pre0 = 0;
         //循环
         for (int i = 0; i < s.length(); i++) {
