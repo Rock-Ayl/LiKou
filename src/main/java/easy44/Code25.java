@@ -61,11 +61,11 @@ public class Code25 {
         //跳出标记
         out:
         //循环
-        for (int i = 2; i <= minCount; i++) {
+        for (int thisCount = 2; thisCount <= minCount; thisCount++) {
             //循环
-            for (Integer value : countMap.values()) {
+            for (Integer count : countMap.values()) {
                 //如果不能整除
-                if (value % i != 0) {
+                if (count % thisCount != 0) {
                     //本轮过
                     continue out;
                 }
@@ -78,7 +78,7 @@ public class Code25 {
     }
 
     public static void main(String[] args) {
-        System.out.println(new Code25().hasGroupsSizeX(new int[]{1,1,1,1,2,2,2,2,2,2}));
+        System.out.println(new Code25().hasGroupsSizeX(new int[]{1, 1, 1, 1, 2, 2, 2, 2, 2, 2}));
     }
 
 }
