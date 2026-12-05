@@ -109,23 +109,19 @@ public class Code14 {
 
     //尝试删除无法删除的节点
     private void tryRemove(Node node) {
-        //如果至少还有2个,那么它无事
-        if (node.nextSet.size() > 1) {
-            //过
-            return;
-        }
-        //如果没有
-        if (node.nextSet.isEmpty()) {
+        //如果不是需要删除的
+        if (node.nextSet.size() != 1) {
             //也过
             return;
         }
-        //获取另一个节点
-        Node otherNode = node.nextSet.stream().findFirst().get();
-        //删除二者关联
-        otherNode.nextSet.remove(node);
-        node.nextSet.remove(otherNode);
-        //递归
-        tryRemove(otherNode);
+        //找到另一个节点
+        for (Node otherNode : node.nextSet) {
+            //删除二者关联
+            otherNode.nextSet.remove(node);
+            node.nextSet.remove(otherNode);
+            //递归
+            tryRemove(otherNode);
+        }
     }
 
     public static void main(String[] args) {
