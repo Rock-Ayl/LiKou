@@ -98,7 +98,7 @@ public class Code14 {
             Node node1 = nodeArr[edges[i][0]];
             Node node2 = nodeArr[edges[i][1]];
             //如果都可以删除
-            if (node2.nextSet.size() > 1 && node1.nextSet.contains(node2)) {
+            if (node2.nextSet.size() > 1 && node1.nextSet.size() > 1) {
                 //返回
                 return edges[i];
             }
