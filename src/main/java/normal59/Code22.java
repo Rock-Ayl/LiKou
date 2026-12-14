@@ -1,7 +1,7 @@
 package normal59;
 
-import java.util.HashSet;
-import java.util.Set;
+import java.util.ArrayList;
+import java.util.List;
 
 /**
  * 886. 可能的二分法
@@ -50,26 +50,17 @@ public class Code22 {
 
     private static class Node {
 
-        //数字
-        private int num;
-
         //分组
         private int group = -1;
 
         //必定其他分组的节点
-        private Set<Node> otherGroupSet = new HashSet<>();
-
-        //初始化
-        public Node(int num) {
-            this.num = num;
-        }
+        private List<Node> otherGroupList = new ArrayList<>();
 
         @Override
         public String toString() {
             return "Node{" +
-                    "num=" + num +
                     ", group=" + group +
-                    ", otherGroupSet=" + otherGroupSet.size() +
+                    ", otherGroupList=" + otherGroupList.size() +
                     '}';
         }
 
@@ -81,13 +72,13 @@ public class Code22 {
         //循环
         for (int i = 1; i <= n; i++) {
             //初始化
-            nodeArr[i] = new Node(i);
+            nodeArr[i] = new Node();
         }
         //循环
         for (int[] dislike : dislikes) {
             //记录关系
-            nodeArr[dislike[0]].otherGroupSet.add(nodeArr[dislike[1]]);
-            nodeArr[dislike[1]].otherGroupSet.add(nodeArr[dislike[0]]);
+            nodeArr[dislike[0]].otherGroupList.add(nodeArr[dislike[1]]);
+            nodeArr[dislike[1]].otherGroupList.add(nodeArr[dislike[0]]);
         }
         //循环
         for (int i = 1; i < nodeArr.length; i++) {
@@ -117,7 +108,7 @@ public class Code22 {
             //下一个分组
             int nextGroup = group == 1 ? 2 : 1;
             //递归分组
-            for (Node otherNode : node.otherGroupSet) {
+            for (Node otherNode : node.otherGroupList) {
                 //递归
                 boolean next = addGroup(otherNode, nextGroup, true);
                 //如果失败
