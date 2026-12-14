@@ -102,10 +102,10 @@ public class Code22 {
             return true;
         }
         //如果未分组
-        else if (node.group == -1) {
+        if (node.group == -1) {
             //分组
             node.group = group;
-            //下一个分组
+            //与它排斥的分组
             int nextGroup = group == 1 ? 2 : 1;
             //递归分组
             for (Node otherNode : node.otherGroupList) {
@@ -117,14 +117,13 @@ public class Code22 {
                     return false;
                 }
             }
-        } else {
-            //如果必须分组
-            if (must) {
-                //失败
-                return false;
-            }
         }
-        //成功
+        //如果与预期分组不同 and 必须分组
+        if (must == true) {
+            //失败
+            return false;
+        }
+        //最后,默认成功
         return true;
     }
 
