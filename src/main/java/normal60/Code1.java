@@ -165,26 +165,23 @@ public class Code1 {
         //初始化主节点时间
         root.time = 0;
         //初始化第一轮
-        List<Node> nodeList = Arrays.asList(root);
+        ArrayDeque<Node> nodeList = new ArrayDeque<>();
+        //加入列表
+        nodeList.add(root);
         //如果还有
         while (nodeList.isEmpty() == false) {
-            //下一轮列表
-            List<Node> nextNodeList = new ArrayList<>();
-            //循环
-            for (Node node : nodeList) {
-                //循环2
-                for (Node nextNode : node.nextNodeList) {
-                    //如果未处理
-                    if (nextNode.time == -1) {
-                        //更新时间
-                        nextNode.time = node.time + 1;
-                        //加入列表
-                        nextNodeList.add(nextNode);
-                    }
+            //获取一个
+            Node node = nodeList.pollFirst();
+            //循环2
+            for (Node nextNode : node.nextNodeList) {
+                //如果未处理
+                if (nextNode.time == -1) {
+                    //更新时间
+                    nextNode.time = node.time + 1;
+                    //加入列表
+                    nodeList.add(nextNode);
                 }
             }
-            //更新下一轮列表
-            nodeList = nextNodeList;
         }
     }
 
