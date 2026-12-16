@@ -30,6 +30,7 @@ logs
 .gradle
 build
 src/test
+*.xlsx
 
 # ai
 .leetcode-analysis
