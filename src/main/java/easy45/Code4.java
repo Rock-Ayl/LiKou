@@ -43,15 +43,17 @@ public class Code4 {
         int sum = 1;
         //循环
         for (int i = num / 2; i > 1; i--) {
-            //如果是
-            if (num % i == 0) {
-                //叠加
-                sum += i;
-                //如果不可能了
-                if (sum > num) {
-                    //过
-                    return false;
-                }
+            //如果不是
+            if (num % i != 0) {
+                //本轮过
+                continue;
+            }
+            //叠加
+            sum += i;
+            //如果不可能了
+            if (sum > num) {
+                //过
+                return false;
             }
         }
         //返回结果
