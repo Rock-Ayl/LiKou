@@ -46,19 +46,33 @@ public class Code4 {
         }
         //和
         int sum = 1;
+        //倍率
+        int hit = 1;
+        //索引
+        int index = num / ++hit;
         //循环
-        for (int i = num / 2; i > 1; i--) {
-            //如果不是
-            if (num % i != 0) {
-                //本轮过
-                continue;
+        while (index > 1) {
+            //如果是因子
+            if (num % index == 0) {
+                //叠加
+                sum += index;
             }
-            //叠加
-            sum += i;
             //如果不可能了
             if (sum > num) {
                 //过
                 return false;
+            }
+            //循环
+            while (true) {
+                //下一个
+                int next = num / ++hit;
+                //如果合法
+                if (next * hit == num) {
+                    //记录
+                    index = next;
+                    //跳出循环
+                    break;
+                }
             }
         }
         //返回结果
@@ -66,7 +80,7 @@ public class Code4 {
     }
 
     public static void main(String[] args) {
-        System.out.println(new Code4().checkPerfectNumber(1));
+        System.out.println(new Code4().checkPerfectNumber(28));
     }
 
 }
