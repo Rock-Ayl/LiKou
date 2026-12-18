@@ -34,6 +34,11 @@ package easy45;
 public class Code4 {
 
     public boolean checkPerfectNumber(int num) {
+        //特殊
+        if (num == 1) {
+            //过
+            return false;
+        }
         //和
         int sum = 1;
         //循环
@@ -47,20 +52,14 @@ public class Code4 {
                     //过
                     return false;
                 }
-                //如果是
-                if (sum == num) {
-                    //返回
-                    return true;
-                }
             }
         }
-        //默认不是
-        return false;
+        //返回结果
+        return sum == num;
     }
 
     public static void main(String[] args) {
-        System.out.println(new Code4().checkPerfectNumber(28));
-        ;
+        System.out.println(new Code4().checkPerfectNumber(1));
     }
 
 }
