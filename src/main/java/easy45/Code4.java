@@ -39,6 +39,11 @@ public class Code4 {
             //过
             return false;
         }
+        //如果是奇数
+        if (num % 2 != 0) {
+            //过
+            return false;
+        }
         //和
         int sum = 1;
         //循环
