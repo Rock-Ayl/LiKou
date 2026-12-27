@@ -64,11 +64,8 @@ package normal60;
 public class Code6 {
 
     public int minOperations(int[] nums1, int[] nums2) {
-        //先克隆
-        int[] clone1 = nums1.clone();
-        int[] clone2 = nums2.clone();
         //直接执行
-        int one = execute(clone1, clone2);
+        int one = execute(nums1, nums2);
         //交换最后一位
         int temp = nums1[nums1.length - 1];
         nums1[nums1.length - 1] = nums2[nums2.length - 1];
@@ -88,7 +85,7 @@ public class Code6 {
         //1是否为大队列
         boolean num1Big = nums1[nums1.length - 1] == big;
         //循环
-        for (int i = 0; i < nums1.length; i++) {
+        for (int i = 0; i < nums1.length - 1; i++) {
             //根据1是否为大队列
             if (num1Big) {
                 //如果不需要交换
@@ -96,14 +93,10 @@ public class Code6 {
                     //本轮过
                     continue;
                 }
-                //交换
-                int temp = nums1[i];
-                nums1[i] = nums2[i];
-                nums2[i] = temp;
-                //+1
+                //视为交换,+1
                 count++;
                 //如果不行
-                if (nums1[i] > big || nums2[i] > small) {
+                if (nums2[i] > big || nums1[i] > small) {
                     //直接返回
                     return -1;
                 }
@@ -113,14 +106,10 @@ public class Code6 {
                     //本轮过
                     continue;
                 }
-                //交换
-                int temp = nums2[i];
-                nums2[i] = nums1[i];
-                nums1[i] = temp;
-                //+1
+                //视为交换,+1
                 count++;
                 //如果不行
-                if (nums2[i] > big || nums1[i] > small) {
+                if (nums1[i] > big || nums2[i] > small) {
                     //直接返回
                     return -1;
                 }
