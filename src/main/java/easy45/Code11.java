@@ -66,19 +66,10 @@ public class Code11 {
         for (int i = 0; i < result.length; i++) {
             //当前数字
             Integer num = nums.get(i);
-            //如果是偶数，直接赋值
+            //如果是偶数
             if (num % 2 == 0) {
-                //不行
+                //肯定不行, x | (x + 1) ,最后一位肯定是1
                 result[i] = -1;
-                //本轮过
-                continue;
-            }
-            //转为二进制
-            String binaryString = Integer.toBinaryString(num);
-            //如果全是1
-            if (binaryString.length() == Integer.bitCount(num)) {
-                //位移一位
-                result[i] = num >> 1;
                 //本轮过
                 continue;
             }
