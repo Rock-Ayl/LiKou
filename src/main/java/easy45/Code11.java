@@ -73,8 +73,8 @@ public class Code11 {
                 //本轮过
                 continue;
             }
-            //目标值
-            int target = 1;
+            //目标值,起码要比num只想小一位
+            int target = num >> 1;
             //如果不是
             while ((target | (target + 1)) != num) {
                 //下一个
