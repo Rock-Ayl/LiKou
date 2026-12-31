@@ -1,9 +1,7 @@
 package normal60;
 
 import java.util.ArrayList;
-import java.util.HashMap;
 import java.util.List;
-import java.util.Map;
 
 /**
  * 4154. 两个字符串的排列差 II
@@ -83,17 +81,18 @@ public class Code7 {
 
     public long findPermutationDifference(String s, String t) {
         //缓存
-        Map<Character, List<Integer>> map = new HashMap<>();
+        List<Integer>[] map = new List[123];
         //循环
         for (int i = 0; i < s.length(); i++) {
             //当前字符
-            Character letter = s.charAt(i);
-            //当前字符的下标
-            List<Integer> list = map.getOrDefault(letter, new ArrayList<>());
+            char letter = s.charAt(i);
+            //判空
+            if (map[letter] == null) {
+                //初始化
+                map[letter] = new ArrayList<>();
+            }
             //记录索引
-            list.add(i);
-            //记录缓存
-            map.put(letter, list);
+            map[letter].add(i);
         }
         //结果
         long result = 0L;
@@ -102,9 +101,9 @@ public class Code7 {
         //循环
         for (int i = 0; i < t.length(); i++) {
             //获取当前字符
-            Character letter = t.charAt(i);
+            char letter = t.charAt(i);
             //当前字符的下标
-            List<Integer> list = map.getOrDefault(letter, new ArrayList<>());
+            List<Integer> list = map[letter];
             //另一个字符的索引
             int index = list.get(indexArr[letter]++);
             //本次结果
